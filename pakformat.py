@@ -87,11 +87,11 @@ class PakFile:
                 head.size = len(head.data)
                 self.header.files.append(head)
 
-        footer_index = self.data.find(bytes("MLPublish.......", "utf-8"))
+        footer_index = self.data.find(b"MLPublish.......")
         if footer_index > -1:
             self.footer.footer = bytes(self.data[footer_index:])
 
-        hash_index = self.data.find(bytes("MLVerify........", "utf-8"))
+        hash_index = self.data.find(b"MLVerify........")
         if hash_index > -1:
             self.footer.hash = self.data[hash_index + 0x10 :].hex()
 
@@ -111,7 +111,7 @@ class PakFile:
         return True
 
         try:
-            footer_index = self.data.find(bytes("MLPublish.......", "utf-8"))
+            footer_index = self.data.find(b"MLPublish.......")
 
             if footer_index > -1:
                 hasher = hashlib.sha256()
