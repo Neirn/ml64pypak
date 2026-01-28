@@ -1,9 +1,10 @@
 from pathlib import Path
 import sys
 import argparse
+from typing import Sequence
 from ml64pypak.pakformat import Pak
 
-def main(argv = sys.argv) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="Extracts ModLoader64 .pak files")
     parser.add_argument("-o", "--output", help="Destination folder.", type=Path)
     parser.add_argument("-i", "--input", help="Pak file to extract.", type=Path)
