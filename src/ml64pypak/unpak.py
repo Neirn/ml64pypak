@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 import argparse
-from pakformat import Pak
+from ml64pypak.pakformat import Pak
 
 def main(argv = sys.argv) -> int:
     parser = argparse.ArgumentParser(prog="Extracts ModLoader64 .pak files")
