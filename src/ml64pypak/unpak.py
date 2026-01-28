@@ -3,7 +3,7 @@ import sys
 import argparse
 from pakformat import Pak
 
-def main(argv: list[str]) -> int:
+def main(argv = sys.argv) -> int:
     parser = argparse.ArgumentParser(prog="Extracts ModLoader64 .pak files")
     parser.add_argument("-o", "--output", help="Destination folder.", type=Path)
     parser.add_argument("-i", "--input", help="Pak file to extract.", type=Path)
@@ -40,4 +40,4 @@ def main(argv: list[str]) -> int:
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
