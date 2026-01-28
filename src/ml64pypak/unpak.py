@@ -1,15 +1,14 @@
-import os
 from pathlib import Path
 import sys
 import argparse
 from pakformat import Pak
 
-def main() -> int:
+def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="Extracts ModLoader64 .pak files")
     parser.add_argument("-o", "--output", help="Destination folder.", type=Path)
     parser.add_argument("-i", "--input", help="Pak file to extract.", type=Path)
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.output is None:
         print("No output specified!")
@@ -41,4 +40,4 @@ def main() -> int:
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))
