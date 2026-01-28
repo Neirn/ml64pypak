@@ -1,0 +1,19 @@
+[project]
+name = "ml64pypak"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Neirn",email = "neirny@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+]
+license = "GPL-3.0-or-later"
+
+[tool.poetry]
+packages = [{include = "ml64pypak", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
